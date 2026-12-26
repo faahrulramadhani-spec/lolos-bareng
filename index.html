@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lolos Bareng</title>
-<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lolos Bareng">
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.json"><link rel="icon" href="ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="apple-mobile-web-app-title" content="Lolos Bareng">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#fff;--f:#f3f3f1;--t:#161616;--s:#5f5f5c;--g:#dcdcd8;--a:#161616;--oa:#fff;--b:#8a8a86;--ok:#17734a;--no:#b3312c;--okb:#e4f3ea;--nob:#fbe9e7;color-scheme:light}
@@ -57,7 +57,7 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .hs h3{font-size:21px;line-height:1.25;margin:0 0 8px}.hs p{margin:0 0 10px}.hs .pl{padding-top:10px;border-top:1px solid var(--g)}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}summary::after{content:'+';margin-left:8px}details[open]>summary::after{content:'–'}.hs .ru{font-weight:700;margin-bottom:12px}.ck{list-style:none;margin:0 0 12px;padding:0}.ck li{display:flex;gap:10px;margin:0 0 7px}.ck li::before{content:'✓';font-weight:700;color:var(--ok);flex:none}.hs .sy{background:var(--nob);border-radius:8px;padding:8px 10px}.hs .pt{background:var(--f);border-radius:10px;padding:12px 14px}.bt{margin-top:12px}.bt p{margin:0 0 10px}button:disabled:not(.o){opacity:.55}
 </style></head><body>
-<div id="app"><header><b>Lolos Bareng</b><div class="w" id="akun"></div></header>
+<div id="app"><header><b style="display:flex;align-items:center;gap:10px"><img src="ikon.svg" alt="" width="30" height="30">Lolos Bareng</b><div class="w" id="akun"></div></header>
 <main id="m"><p class="s" style="padding:40px 0">Memuat bank soal…</p></main><nav aria-label="Menu utama" id="nav"></nav></div>
 <div id="ujian" class="ujian" hidden></div><div id="dlg"></div>
 <script>{
@@ -200,5 +200,6 @@ async function kirimMasuk(e){e.preventDefault();const k=$('ket'),t=$('fm').query
 async function mulaiAkun(){cfg.u=S.u;gaya();D[cfg.u]={...kosong(),...baca('lb-'+cfg.u,{})};LW=baca('lb-lawan-'+cfg.u,{to:[],hari:0});D[cfg.u=='fahrul'?'asfa':'fahrul']={...kosong(),to:LW.to};hal='muat';kepala();$('m').innerHTML='<p class="s" style="padding:40px 0">Memuat bank soal…</p>';
  const b=await bacaBank();try{if(b){await pakaiBank(b.isi);VB=b.v}else await unduhBank()}catch(e){if(e.kode=='sesi'){S=null;tulis('lb-sesi',null);return halMasuk(PESAN.sesi)}$('m').innerHTML=`<h1>Bank soal gagal dimuat</h1><p class="s">${E(PESAN[e.kode]||'Muat ulang halaman ini. Kalau tetap gagal, perbarui peramban di perangkatmu.')}</p><button class="go" style="margin-top:20px;max-width:420px" id="ulangmuat">Coba lagi</button>`;$('ulangmuat').onclick=mulaiAkun;return}
  hitungSalah(D[cfg.u]);buka('beranda');sinkron()}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{cfg={...cfg,...baca('lb-cfg',{})};for(const u in NAMA)D[u]=kosong();mk.u=cfg.u;gaya();S?mulaiAkun():halMasuk()})();
 }</script></body></html>
